@@ -42,3 +42,7 @@ depend: [RegenSystem]
 ## 📮 Need Help ?
 
 Open an issue or discussion on the [GitHub repository](https://github.com/DarkLash1/RegenSystem) if you need help or want to suggest new API features.
+
+## 🔧 Usage Example
+
+
