@@ -43,6 +43,38 @@ depend: [RegenSystem]
 
 Open an issue or discussion on the [GitHub repository](https://github.com/DarkLash1/RegenSystem) if you need help or want to suggest new API features.
 
-## 🔧 Usage Example
+## 🧩 Usage Example
 
+### Listen to `ZonePreRegenEvent`
 
+```java
+import fr.darklash.regensystem.api.event.ZonePreRegenEvent;
+import fr.darklash.regensystem.api.zone.RegenZone;
+import fr.darklash.regensystem.api.zone.RegenZoneFlag;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+
+public class MyListener implements Listener {
+
+    @EventHandler
+    public void onZonePreRegen(ZonePreRegenEvent event) {
+        RegenZone zone = event.getZone();
+        
+        if (zone.getName().equals("zone1")) {
+            event.setCancelled(true);
+        }
+        
+        if (zone.hasFlag(RegenZoneFlag.PVP)) {
+            zone.setFlag(RegenZoneFlag.PVP, false);
+        }
+    }
+```
+
+### 🎉 Event Methods
+
+| Method                  | Description                           |
+|-------------------------|---------------------------------------|
+| `getHandlerList()`      | Gets the static handler list for Bukkit events |
+| `getHandlers()`         | Gets the handlers list for Bukkit events |
+| `isCancelled()`         | Returns whether the event is currently cancelled |
+| `setCancelled(boolean)` | Cancels or uncancels the event        |
