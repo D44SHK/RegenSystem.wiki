@@ -48,6 +48,8 @@ Open an issue or discussion on the [GitHub repository](https://github.com/DarkLa
 ### Listen to `ZonePreRegenEvent`
 
 ```java
+package com.example.myplugin.listener;
+
 import fr.darklash.regensystem.api.event.ZonePreRegenEvent;
 import fr.darklash.regensystem.api.zone.RegenZone;
 import fr.darklash.regensystem.api.zone.RegenZoneFlag;
@@ -68,6 +70,7 @@ public class MyListener implements Listener {
             zone.setFlag(RegenZoneFlag.PVP, false);
         }
     }
+}
 ```
 
 ### 🎉 Event Methods
