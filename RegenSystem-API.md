@@ -29,3 +29,16 @@ dependencies {
 > Using `implementation` can cause classloader conflicts and prevent custom events from working properly.
 
 Replace `<version>` with the latest release tag (e.g `v0.1.6`).
+
+## ❗ Notes
+
+- The RegenSystem plugin must be installed and enabled on the server.
+- You must declare a `depend` or `softdepend` on `RegenSystem` in your `plugin.yml` :
+
+```yaml
+depend: [RegenSystem]
+```
+
+## 📮 Need Help ?
+
+Open an issue or discussion on the [GitHub repository](https://github.com/DarkLash1/RegenSystem) if you need help or want to suggest new API features.
