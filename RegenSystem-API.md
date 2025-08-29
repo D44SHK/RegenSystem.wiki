@@ -28,7 +28,7 @@ dependencies {
 > 
 > Using `implementation` can cause classloader conflicts and prevent custom events from working properly.
 
-Replace `<version>` with the latest release tag (e.g `v0.1.7`).
+Replace `<version>` with the latest release tag (e.g `v0.1.8`).
 
 ## ❗ Notes
 
