@@ -16,7 +16,7 @@ repositories {
 
 ```groovy
 dependencies {
-    compileOnly 'com.github.DarkLash1.RegenSystem:regensystem-api:<version>'
+    compileOnly 'com.github.DarkLash1:RegenSystem:<version>'
 }
 ```
 
