@@ -61,11 +61,11 @@ public class MyListener implements Listener {
     @EventHandler
     public void onZonePreRegen(ZonePreRegenEvent event) {
         RegenZone zone = event.getZone();
-        
+
         if (zone.getName().equals("zone1")) {
             event.setCancelled(true);
         }
-        
+
         if (zone.hasFlag(RegenZoneFlag.PVP)) {
             zone.setFlag(RegenZoneFlag.PVP, false);
         }
