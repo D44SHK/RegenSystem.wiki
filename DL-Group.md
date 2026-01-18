@@ -1,5 +1,3 @@
-# DL Group
-
 DL Group is an independent development group focused on Minecraft plugins, mods,
 and developer-oriented tools.
 
