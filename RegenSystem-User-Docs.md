@@ -1,1 +1,0 @@
-# RegenSystem User Documentation
