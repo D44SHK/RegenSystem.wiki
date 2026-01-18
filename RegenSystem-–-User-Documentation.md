@@ -9,19 +9,19 @@ It allows you to define **cuboid zones** that automatically regenerate after a c
 
 ## Table of Contents
 
-1. Introduction
-2. Installation
-3. Supported Platforms & Versions
-4. Basic Usage (Quick Start)
-5. Commands
-6. Permissions
-7. Zones & Regeneration
-8. Flags System
-9. Configuration Files
-10. Menus & GUI
-11. Placeholders (PlaceholderAPI)
-12. Performance & Safety
-13. FAQ
+1. [Introduction](#1-introduction)
+2. [Installation](#2-installation)
+3. [Supported Platforms & Versions](#3-supported-platforms--versions)
+4. [Quick Start (Create Your First Zone)](#4-quick-start-create-your-first-zone)
+5. [Commands](#5-commands)
+6. [Permissions](#6-permissions)
+7. [Zones & Regeneration](#7-zones--regeneration)
+8. [Flags System](#8-flags-system)
+9. [Configuration Files](#9-configuration-files)
+10. [Menus & GUI](#10-menus--gui)
+11. [Placeholders (PlaceholderAPI)](#11-placeholders-placeholderapi)
+12. [Performance & Safety](#12-performance--safety)
+13. [FAQ](#13-faq)
 
 ## 1. Introduction
 
@@ -81,6 +81,8 @@ You receive a **diamond axe**.
 - Left click → pos1
 - Right click → pos2
 
+> ℹ️ You can also define zones using `/regen pos1` and `/regen pos2` if you don’t want to use the wand.
+
 ### Step 2 – Save the zone
 
 ```text
@@ -123,6 +125,7 @@ regensystem.flag | Manage flags
 regensystem.update | Update notifications
 
 All permissions default to **OP**.
+> Use a permission plugin (LuckPerms, etc.) to manage access for players.
 
 ## 7. Zones & Regeneration
 
@@ -240,7 +243,7 @@ No configuration needed.
 
 RegenSystem is designed to scale safely to **large servers**.
 
-## 3. FAQ
+## 13. FAQ
 
 ### ❓ Can I use this on Spigot?
 
@@ -260,4 +263,3 @@ Yes:
 ### ❓ Is the API available?
 
 Yes. See **RegenSystem API Documentation**.
-
