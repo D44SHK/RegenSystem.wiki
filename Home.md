@@ -1,5 +1,3 @@
-# DL Group Documentation
-
 Welcome to the official documentation hub for **DL Group** projects.
 
 ## 📦 Projects
