@@ -4,11 +4,5 @@ Welcome to the official documentation hub for **DL Group** projects.
 - RegenSystem (Minecraft plugin)
 
 ## 📚 Documentation
-- User Documentation
-- Developer API
-- Installation & Configuration
-
-## 🧑‍💻 About DL Group
-- Who we are
-- Our philosophy
-- Open-source & community
+- [User Documentation](User-Documentation)
+- [Developer Documentation](Developer Documentation)
