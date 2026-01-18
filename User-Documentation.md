@@ -262,4 +262,4 @@ Yes:
 
 ### ❓ Is the API available?
 
-Yes. See **[RegenSystem Developer Docs](RegenSystem---Developper-Documentation)**.
+Yes. See **[Developer Docucmentation](Developer-Documentation)**.
