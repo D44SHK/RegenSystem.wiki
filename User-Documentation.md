@@ -262,4 +262,4 @@ Yes:
 
 ### ❓ Is the API available?
 
-Yes. See **[Developer Docucmentation](Developer-Documentation)**.
+Yes. See **[Developer Documentation](Developer-Documentation)**.
