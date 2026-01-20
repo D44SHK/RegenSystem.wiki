@@ -1,13 +1,69 @@
-**API Version:** `1.0.0`  
+**API Version:** 1.0.0  
 **Compatibility:** Spigot / Paper / Folia  
 **Status:** Stable  
 
-RegenSystem provides a public and stable API allowing external plugins to interact
-with regenerable zones, flags, and regeneration events without accessing internal code.
+RegenSystem provides a **public, stable, and event-driven API** allowing external plugins
+to interact safely with regenerable zones, flags, and regeneration logic without touching
+internal implementation details.
 
 ---
 
-## Installation & Dependency (JitPack)
+## Table of Contents
+
+1. [Introduction](#1-introduction)
+2. [API Stability & Versioning](#2-api-stability--versioning)
+3. [Installation & Dependency (JitPack)](#3-installation--dependency-jitpack)
+4. [Getting Started](#4-getting-started)
+5. [RegenSystemAPI](#5-regensystemapi)
+6. [ZoneRegistry](#6-zoneregistry)
+7. [RegenZone](#7-regenzone)
+8. [ZoneFlag](#8-zoneflag)
+9. [RegenResult](#9-regenresult)
+10. [Events](#10-events)
+11. [API Rules & Restrictions](#11-api-rules--restrictions)
+12. [Internal & Experimental APIs](#12-internal--experimental-apis)
+
+---
+
+## 1. Introduction
+
+The RegenSystem API allows plugin developers to:
+
+- Access all registered regeneration zones
+- Query zones by name, location, flags, or distance
+- Trigger regenerations manually
+- Modify zone flags at runtime
+- Listen to zone lifecycle events
+- Integrate RegenSystem with custom game modes, GUIs, or mechanics
+
+This API is **safe**, **stable**, and **designed for production servers**.
+
+---
+
+## 2. API Stability & Versioning
+
+RegenSystem follows **semantic versioning**: MAJOR.MINOR.PATCH
+
+### Version fields
+
+```java
+RegenSystemAPI.API_VERSION
+RegenSystemAPI.API_MAJOR
+RegenSystemAPI.API_MINOR
+RegenSystemAPI.API_PATCH
+```
+
+### Compatibility rules
+
+Change type | Compatibility
+-- | --
+PATCH | Bug fixes (non-breaking)
+MINOR | New features (non-breaking)
+MAJOR | Breaking changes
+
+---
+
+## 3. Installation & Dependency (JitPack)
 
 ### Add JitPack repository
 
@@ -60,8 +116,11 @@ depend:
   - RegenSystem
 ```
 
-## Getting Started
+---
 
+## 4. Getting Started
+
+Before using the API, always check availability:
 ```java
 if (!RegenSystemAPI.isInitialized()) {
     throw new IllegalStateException("RegenSystem API not available");
@@ -70,24 +129,26 @@ if (!RegenSystemAPI.isInitialized()) {
 ZoneRegistry zones = RegenSystemAPI.getZones();
 ```
 
-## RegenSystemAPI
+---
 
-Central entry point of the API.
+## 5. RegenSystemAPI
+
+Central static access point of the API.
 ```java
 ZoneRegistry registry = RegenSystemAPI.getZones();
 ```
 
-### Versioning
-```java
-RegenSystemAPI.API_VERSION
-RegenSystemAPI.API_MAJOR
-RegenSystemAPI.API_MINOR
-RegenSystemAPI.API_PATCH
-```
+### Responsibilities
+- Expose the public API
+- Handle API versioning
+- Protect internal initialization logic  
+⚠️ `init(...)` is **internal** and must never be called by addons.
 
-## ZoneRegistry
+---
 
-Access and query all registered zones.
+## 6. ZoneRegistry
+
+Provides access to all registered zones.
 
 ### Methods
 Method | Description
@@ -96,7 +157,7 @@ getZone(String) | Get a zone by name
 getZones() | Get all zones
 getZoneNames() | Get all zone names
 isRegistered(String) | Check if a zone exists
-getTimeLeft(String) | Time before regeneration
+getTimeLeft(String) | Remaining time before regen
 getZonesContaining(Location) | Zones containing a location
 getZonesByFlag(ZoneFlag) | Zones with a flag
 getZonesNear(Location, int) | Zones near a location
@@ -110,27 +171,28 @@ Optional<RegenZone> zone = RegenSystemAPI.getZones().getZone("mine");
 RegenZone zone = RegenSystemAPI.getZones().getZone("mine").orElse(null);
 ```
 
-## RegenZone
+---
 
-Represents a regenerable area.
+## 7. RegenZone
 
-### Core
+Represents a regenerable cuboid area.
+
+### Core methods
 Method | Description
 -- | --
 getName() | Zone name
 getCorner1() | First corner
 getCorner2() | Second corner
 getCenter() | Center location
-isEnabled() | Enabled state
-getBlockCount() | Stored blocks
+isEnabled() | Zone enabled state
+getBlockCount() | Stored blocks count
 
 ### Logic
 Method | Description
 -- | --
 contains(Location) | Check if location is inside
 regenerate() | Trigger regeneration
-countPlayersInside() | Count players
-
+countPlayersInside() | Count players in zone
 ```java
 RegenResult result = zone.regenerate();
 ```
@@ -139,17 +201,24 @@ RegenResult result = zone.regenerate();
 ```java
 boolean pvp = zone.hasFlag(ZoneFlag.PVP);
 zone.setFlag(ZoneFlag.PVP, false);
+
 Map<ZoneFlag, Boolean> flags = zone.getFlags();
 ```
 
 ### Visuals
 ```java
-zone.highlight(Particle.VILLAGER_HAPPY, Duration.ofSeconds(5));
+zone.highlight(
+    Particle.VILLAGER_HAPPY,
+    Duration.ofSeconds(5)
+);
 ```
 
-## ZoneFlag
+---
 
-Available flags:
+## 8. ZoneFlag
+
+Controls zone behavior.  
+### Available flags:
 - PVP
 - EXPLOSION
 - BLOCK_BREAK
@@ -159,27 +228,33 @@ Available flags:
 - MOB_SPAWN
 - MOB_DAMAGE
 
-Parsing:
+Parsing from user input:
 ```java
 ZoneFlag flag = ZoneFlag.fromString("bb");
 ```
 
-## RegenResult
+---
 
+## 9. RegenResult
+
+Represents the result of a regeneration.  
 Result | Meaning
 -- | --
-SUCCESS | Regeneration done
+SUCCESS | Regeneration completed
 SKIP | Nothing to regenerate
 STOP | Cancelled or disabled
 ERROR | Internal error
-
 ```java
 if (result.isSuccess()) {
-    // success
+    // regeneration successful
 }
 ```
 
-## Events
+---
+
+## 10. Events
+
+All events are standard **Bukkit events**.
 
 ### ZoneCreateEvent (Cancellable)
 ```java
@@ -218,25 +293,37 @@ public void onFlagChange(ZoneFlagChangeEvent e) {
 }
 ```
 
-## API Stability
+---
 
-### Stable
-- fr.darklash.regensystem.api.*
-- Backward compatible inside major version
+## 11. API Rules & Restrictions
 
-### Forbidden
-- Casting to internal classes
-- Using core packages
-- Reflection on internals
+✅ Allowed
+- Read zone data
+- Modify flags
+- Trigger regeneration
+- Listen to events
+❌ Forbidden
+- Casting API objects to internal classes
+- Using fr.darklash.regensystem.core.*
+- Reflection on RegenSystem internals
+- Calling internal methods  
+Violating these rules **voids compatibility guarantees**.
 
-## Internal API
+---
 
-Methods annotated with:  
-@ApiStatus.Internal  
-Must not be used by addons.  
+## 12. Internal & Experimental APIs
 
-## Experimental API
+### Internal API
+Methods annotated with:
+```java
+@ApiStatus.Internal
+```
+➡️ Must never be used by addons.
 
-Future experimental APIs will be placed in:  
-fr.darklash.regensystem.api.experimental  
-They may change or be removed without notice.  
+### Experimental API
+Future experimental features will be located in:  
+`fr.darklash.regensystem.api.experimental`  
+⚠️ Experimental APIs:
+- May change at any time
+- Are not guaranteed stable
+- Can be removed without notice
