@@ -10,5 +10,5 @@ and developer-oriented tools.
 All public projects are open-source and community-driven.
 
 ## 📫 Contact
-- GitHub: DarkLash1
+- GitHub: DarkLashDev
 - Modrinth: DL Group
