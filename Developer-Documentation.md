@@ -142,6 +142,7 @@ ZoneRegistry registry = RegenSystemAPI.getZones();
 - Expose the public API
 - Handle API versioning
 - Protect internal initialization logic  
+
 ⚠️ `init(...)` is **internal** and must never be called by addons.
 
 ---
