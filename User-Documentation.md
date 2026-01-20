@@ -7,6 +7,8 @@ RegenSystem is a powerful and flexible **block regeneration** plugin designed fo
 
 It allows you to define **cuboid zones** that automatically regenerate after a configurable delay, with fine-grained control using **flags**, **permissions**, and **menus**.
 
+---
+
 ## Table of Contents
 
 1. [Introduction](#1-introduction)
@@ -23,6 +25,8 @@ It allows you to define **cuboid zones** that automatically regenerate after a c
 12. [Performance & Safety](#12-performance--safety)
 13. [FAQ](#13-faq)
 
+---
+
 ## 1. Introduction
 
 RegenSystem lets you:
@@ -34,6 +38,8 @@ RegenSystem lets you:
 - Use a modern, platform-safe architecture compatible with Paper, Folia, and Spigot
 
 The plugin automatically adapts to your server platform to ensure **maximum stability and performance**.
+
+---
 
 ## 2. Installation
 
@@ -52,6 +58,8 @@ The plugin automatically adapts to your server platform to ensure **maximum stab
 
 On first start, the plugin will generate its configuration files automatically.
 
+---
+
 ##  3. Supported Platforms & Versions
 
 ### Server Platforms
@@ -67,6 +75,8 @@ Spigot | ✅ Supported (automatic fallbacks)
 ### Minecraft Versions
 - Supported: **1.20.x → 1.21.x**
 - Older versions: ❌ Not supported yet
+
+---
 
 ## 4. Quick Start (Create Your First Zone)
 
@@ -96,6 +106,8 @@ You receive a **diamond axe**.
 
 Blocks inside the zone will now regenerate automatically.
 
+---
+
 ## 5. Commands
 
 Command | Description
@@ -110,6 +122,8 @@ Command | Description
 /regen reload [zone] | Reload zones
 /regen menu | Open the GUI
 /regen lang <language> | Change plugin language
+
+---
 
 ## 6. Permissions
 
@@ -127,6 +141,8 @@ regensystem.update | Update notifications
 All permissions default to **OP**.
 > Use a permission plugin (LuckPerms, etc.) to manage access for players.
 
+---
+
 ## 7. Zones & Regeneration
 
 Each zone:
@@ -137,6 +153,8 @@ Each zone:
 - Can be enabled/disabled independently
 
 Zones are persisted using **SQLite** (`zone.db`) for performance and safety.
+
+---
 
 ## 8. Flags System
 
@@ -158,6 +176,8 @@ ITEM_PICKUP | Allow item pickup
 ```text
 /regen flag <zone> <flag> <on|off>
 ```
+
+---
 
 ## 9. Configuration Files
 
@@ -208,6 +228,8 @@ updates:
   notify-admins: true         # To notify the admins
 ```
 
+---
+
 ## 10. Menus & GUI
 
 The `/regen menu` command opens an **interactive GUI** that allows you to:
@@ -217,6 +239,8 @@ The `/regen menu` command opens an **interactive GUI** that allows you to:
 - Manage regeneration settings
 
 No commands required.
+
+---
 
 ## 11. Placeholders (PlaceholderAPI)
 
@@ -232,6 +256,8 @@ Placeholder | Description
 
 No configuration needed.
 
+---
+
 ## 12. Performance & Safety
 
 - Region-safe on **Folia**
@@ -242,6 +268,8 @@ No configuration needed.
 - No background spam
 
 RegenSystem is designed to scale safely to **large servers**.
+
+---
 
 ## 13. FAQ
 
