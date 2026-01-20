@@ -323,6 +323,7 @@ Methods annotated with:
 ### Experimental API
 Future experimental features will be located in:  
 `fr.darklash.regensystem.api.experimental`  
+
 ⚠️ Experimental APIs:
 - May change at any time
 - Are not guaranteed stable
