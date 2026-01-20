@@ -42,7 +42,7 @@ This API is **safe**, **stable**, and **designed for production servers**.
 
 ## 2. API Stability & Versioning
 
-RegenSystem follows **semantic versioning**: MAJOR.MINOR.PATCH
+RegenSystem follows **semantic versioning**: `MAJOR.MINOR.PATCH`
 
 ### Version fields
 
