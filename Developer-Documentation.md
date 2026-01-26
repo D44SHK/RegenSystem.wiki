@@ -1,4 +1,4 @@
-**API Version:** 1.0.0  
+**API Version:** 1.0.1  
 **Compatibility:** Spigot / Paper / Folia  
 **Status:** Stable  
 
@@ -15,8 +15,8 @@ internal implementation details.
 3. [Installation & Dependency (JitPack)](#3-installation--dependency-jitpack)
 4. [Getting Started](#4-getting-started)
 5. [RegenSystemAPI](#5-regensystemapi)
-6. [ZoneRegistry](#6-zoneregistry)
-7. [RegenZone](#7-regenzone)
+6. [ZoneManager](#6-zonemanager)
+7. [Zone](#7-zone)
 8. [ZoneFlag](#8-zoneflag)
 9. [RegenResult](#9-regenresult)
 10. [Events](#10-events)
@@ -96,7 +96,7 @@ repositories {
 #### Gradle
 ```kotlin
 dependencies {
-    compileOnly("com.github.DarkLashDev:RegenSystem:v2.0.2")
+    compileOnly("com.github.DarkLashDev:RegenSystem:v2.0.4")
 }
 ```
 
@@ -105,7 +105,7 @@ dependencies {
 <dependency>
   <groupId>com.github.DarkLashDev</groupId>
   <artifactId>RegenSystem</artifactId>
-  <version>v2.0.2</version>
+  <version>v2.0.4</version>
   <scope>provided</scope>
 </dependency>
 ```
@@ -126,7 +126,7 @@ if (!RegenSystemAPI.isInitialized()) {
     throw new IllegalStateException("RegenSystem API not available");
 }
 
-ZoneRegistry zones = RegenSystemAPI.getZones();
+ZoneManager zones = RegenSystemAPI.zones();
 ```
 
 ---
@@ -135,7 +135,7 @@ ZoneRegistry zones = RegenSystemAPI.getZones();
 
 Central static access point of the API.
 ```java
-ZoneRegistry registry = RegenSystemAPI.getZones();
+ZoneManager manager = RegenSystemAPI.zones();
 ```
 
 ### Responsibilities
@@ -147,7 +147,7 @@ ZoneRegistry registry = RegenSystemAPI.getZones();
 
 ---
 
-## 6. ZoneRegistry
+## 6. ZoneManager
 
 Provides access to all registered zones.
 
@@ -165,16 +165,16 @@ getZonesNear(Location, int) | Zones near a location
 
 Example:
 ```java
-Optional<RegenZone> zone = RegenSystemAPI.getZones().getZone("mine");
+Optional<Zone> zone = RegenSystemAPI.zones().getZone("mine");
 
 // Another way
 
-RegenZone zone = RegenSystemAPI.getZones().getZone("mine").orElse(null);
+Zone zone = RegenSystemAPI.zones().getZone("mine").orElse(null);
 ```
 
 ---
 
-## 7. RegenZone
+## 7. Zone
 
 Represents a regenerable cuboid area.
 
